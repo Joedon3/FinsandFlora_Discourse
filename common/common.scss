@@ -1,0 +1,7 @@
+// Fins & Flora / Tankology Discourse theme (BAKA-530).
+// Colours: core Discourse colours come from the theme's colour palettes (about.json, made by
+// build.mjs); brand-only colours are the --ff-* variables in color_definitions.scss.
+// Do not write colour values in this file: use var(--…) so light and dark both work.
+
+@import "brand";
+@import "forum";

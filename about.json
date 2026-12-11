@@ -1,0 +1,52 @@
+{
+  "name": "Fins & Flora Forum",
+  "component": false,
+  "authors": "Fins & Flora",
+  "about_url": "https://finsandfloraaquarium.com",
+  "license_url": null,
+  "theme_version": "1.0.0",
+  "minimum_discourse_version": "3.4.0",
+  "assets": {
+    "nunito_400": "assets/Nunito_400Regular.ttf",
+    "nunito_600": "assets/Nunito_600SemiBold.ttf",
+    "nunito_700": "assets/Nunito_700Bold.ttf",
+    "playfair_display_500": "assets/PlayfairDisplay_500Medium-latin.woff2",
+    "playfair_display_600": "assets/PlayfairDisplay_600SemiBold-latin.woff2",
+    "quicksand_500": "assets/Quicksand_500Medium.ttf",
+    "quicksand_600": "assets/Quicksand_600SemiBold.ttf",
+    "quicksand_700": "assets/Quicksand_700Bold.ttf"
+  },
+  "color_schemes": {
+    "Fins & Flora Light": {
+      "primary": "1d1a17",
+      "secondary": "fdf5ee",
+      "tertiary": "b5485a",
+      "quaternary": "b5485a",
+      "header_background": "fffaf5",
+      "header_primary": "1d1a17",
+      "highlight": "fdece7",
+      "hover": "feeee1",
+      "selected": "fdece7",
+      "danger": "8c1d18",
+      "success": "3f6d3a",
+      "love": "b5485a"
+    },
+    "Fins & Flora Dark": {
+      "primary": "f6ebe1",
+      "secondary": "0c1411",
+      "tertiary": "fe9da6",
+      "quaternary": "fe9da6",
+      "header_background": "15201b",
+      "header_primary": "f6ebe1",
+      "highlight": "242220",
+      "hover": "16251d",
+      "selected": "242220",
+      "danger": "ff5f57",
+      "success": "8cc07e",
+      "love": "fe9da6"
+    }
+  },
+  "modifiers": {
+    "only_theme_color_schemes": true
+  }
+}

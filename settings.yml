@@ -1,0 +1,11 @@
+brand:
+  type: enum
+  default: tankology
+  choices:
+    - finsandflora
+    - tankology
+  description: "Which brand the forum wears. Fins & Flora: Playfair Display headings. Tankology: Quicksand headings. Colours are the same for both. Upload the matching logos from branding/<brand>/ on the Branding page."
+heading_underline:
+  type: bool
+  default: true
+  description: "Show the short rose line under page headings, as on finsandfloraaquarium.com. Decorative only."

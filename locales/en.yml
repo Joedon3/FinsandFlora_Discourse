@@ -1,0 +1,6 @@
+en:
+  theme_metadata:
+    description: "Fins & Flora and Tankology brand for Discourse: colours, fonts, buttons and cards from packages/brand."
+    settings:
+      brand: "Which brand the forum wears (heading font). Colours are shared."
+      heading_underline: "Rose line under page headings (decorative)."

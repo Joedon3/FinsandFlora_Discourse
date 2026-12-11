@@ -1,0 +1,226 @@
+// Brand styling on top of core Discourse. Values come from brand.scss and color_definitions.scss
+// (both generated from packages/brand/tokens.json).
+
+$ff-font-heading: $ff-font-heading-finsandflora;
+$ff-heading-fallback: Georgia, "Times New Roman", serif;
+@if $brand == tankology {
+  $ff-font-heading: $ff-font-heading-tankology;
+  $ff-heading-fallback: system-ui, sans-serif;
+}
+
+// ---- Fonts and shapes ------------------------------------------------------------------------
+:root {
+  --font-family: #{inspect($ff-font-body)}, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --heading-font-family: #{inspect($ff-font-heading)}, #{inspect($ff-heading-fallback)};
+  --d-border-radius: #{$ff-radius-input};
+  --d-border-radius-large: #{$ff-radius-card};
+  --d-button-border-radius: #{$ff-radius-button};
+  --d-input-border-radius: #{$ff-radius-input};
+}
+
+// Sidebar active link: core sets these on :root in common/base/sidebar.scss, which loads after
+// color_definitions, so they must be set here. Theme CSS loads after core CSS and wins (BAKA-541).
+// Core also sets them on :where(.uc-modernize-foundation-theme), which is on <body> and beats :root
+// for everything inside it, so both selectors are needed (BAKA-543).
+:root,
+.uc-modernize-foundation-theme {
+  --d-sidebar-active-background: var(--ff-rose-tint);
+  --d-sidebar-active-color: var(--ff-primary);
+  --d-sidebar-active-icon-color: var(--ff-primary);
+  --d-sidebar-active-font-weight: 700;
+}
+
+body {
+  font-family: var(--font-family);
+}
+
+h1,
+h2,
+h3,
+.fancy-title,
+#topic-title h1,
+.category-title-header .category-title-name,
+.login-title,
+.signup-title {
+  font-family: var(--heading-font-family);
+  font-weight: 600;
+}
+
+// Tankology headings match the app: h1/h2 at 700 (Quicksand 700 is bundled). Playfair stays 600.
+@if $brand == tankology {
+  h1,
+  h2,
+  #topic-title h1 {
+    font-weight: 700;
+  }
+}
+
+// Heading underline: short rose bar under page headings, as on the website. Decorative only.
+// Discourse can hand a bool setting to SCSS as a string, so `== true` was never matched (BAKA-539):
+// only skip the rule when the setting is off.
+@if $heading_underline != false and $heading_underline != "false" {
+  .category-title-header .category-title-name::after,
+  .page-title::after,
+  .about__header h1::after,
+  #topic-title h1::after,
+  .title-wrapper h1::after,
+  .welcome-banner__title::after {
+    content: "";
+    display: block;
+    width: $ff-underline-width;
+    height: $ff-underline-height;
+    margin-top: 0.4em;
+    border-radius: $ff-underline-radius;
+    background: var(--ff-rose);
+  }
+}
+
+// Welcome banner is centred, so centre its underline too.
+.welcome-banner__title::after {
+  margin-inline: auto;
+}
+
+// ---- Header ----------------------------------------------------------------------------------
+.d-header {
+  background: var(--ff-header);
+  border-bottom: 1px solid var(--ff-border);
+  box-shadow: none;
+}
+
+// No tile behind the logo: the dark logo SVGs carry their own (Tankology) or need none (Fins &
+// Flora). A cream tile here hid the light-on-dark wordmark (BAKA-531 review).
+
+// ---- Buttons ---------------------------------------------------------------------------------
+.btn {
+  border-radius: $ff-radius-button;
+  transition:
+    background-color $ff-motion,
+    color $ff-motion;
+}
+
+.btn-primary {
+  background-color: var(--ff-primary);
+  color: var(--ff-on-primary);
+
+  .d-icon {
+    color: var(--ff-on-primary);
+  }
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible,
+.btn-primary:active {
+  background-color: var(--ff-primary-pressed);
+  color: var(--ff-on-primary);
+
+  .d-icon {
+    color: var(--ff-on-primary);
+  }
+}
+
+// ---- Focus: visible ring in both modes (brand focus colour, at least 3:1) ----------------------
+:focus-visible,
+.btn:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--ff-focus);
+  outline-offset: 2px;
+}
+
+// Buttons under a post (heart, link, reply, more): core sets outline: none on them with
+// `.discourse-no-touch nav.post-controls .actions button:focus-visible` (0,4,2), which beats the
+// general rule above (BAKA-544). This selector is (0,5,1) and wins on desktop; the second one
+// covers touch devices, where .discourse-no-touch is absent.
+.discourse-no-touch nav.post-controls .actions .btn:focus-visible,
+nav.post-controls .actions .btn:focus-visible {
+  outline: 2px solid var(--ff-focus);
+  outline-offset: 2px;
+}
+
+// Core sets overflow-x:auto on nav.post-controls, which clips the focus ring
+// above and below. Padding makes room inside the scroll box; the negative
+// margin cancels it so the layout does not shift.
+.post-menu-area nav.post-controls {
+  padding: 4px;
+  margin: -4px;
+}
+
+// ---- Inputs ----------------------------------------------------------------------------------
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="search"],
+input[type="url"],
+input[type="number"],
+textarea,
+.select-kit .select-kit-header {
+  border-color: var(--ff-border-strong);
+  border-radius: $ff-radius-input;
+}
+
+// ---- Cards and lists -------------------------------------------------------------------------
+.topic-list,
+.category-list,
+.latest-topic-list,
+.user-card,
+.group-card,
+.d-modal__container,
+.menu-panel,
+.search-menu .menu-panel {
+  border-color: var(--ff-border);
+}
+
+.d-modal__container,
+.user-card,
+.group-card,
+.category-box {
+  border-radius: $ff-radius-card;
+}
+
+.topic-list-item,
+.topic-list tr {
+  border-bottom-color: var(--ff-border);
+}
+
+.sidebar-wrapper {
+  background: var(--ff-surface);
+  border-right: 1px solid var(--ff-border);
+}
+
+.sidebar-section-link:hover {
+  background: var(--ff-rose-tint);
+}
+
+// Active link: colour, tint and weight come from --d-sidebar-active-* (:root block above);
+// here only the left bar.
+.sidebar-section-link.active {
+  box-shadow: inset 3px 0 0 var(--ff-primary);
+}
+
+// Edit-count pencil: core uses orange; use the neutral high text colour.
+.post-info.edits .heatmap-high,
+.post-info.edits .heatmap-high .d-icon,
+.post-info.edits .heatmap-high .d-button-label {
+  color: var(--primary-high) !important;
+}
+
+// Pictures in posts: the brand picture radius.
+.cooked img:not(.emoji, .avatar, .site-icon) {
+  border-radius: $ff-radius-picture;
+}
+
+// Quotes: cream panel like the website's soft band.
+.cooked blockquote,
+aside.quote .title,
+aside.quote blockquote {
+  background: var(--ff-surface-alt);
+  border-left-color: var(--ff-rose);
+}
+
+// ---- Reduced motion --------------------------------------------------------------------------
+@media (prefers-reduced-motion: reduce) {
+  .btn {
+    transition: none;
+  }
+}
